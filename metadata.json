@@ -1,0 +1,6 @@
+{
+  "name": "Econex Club",
+  "description": "Landing page and AI-powered portal for Econex Club at Hassiba Ben Bouali University.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
