@@ -7,6 +7,7 @@ interface AdminLoginModalProps {
   isAdmin: boolean;
   onLoginSuccess: (token: string) => void;
   onLogout: () => void;
+  onOpenAdminPanel?: () => void;
 }
 
 export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
@@ -15,6 +16,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   isAdmin,
   onLoginSuccess,
   onLogout,
+  onOpenAdminPanel,
 }) => {
   const [email, setEmail] = useState('admin@econex.dz');
   const [password, setPassword] = useState('');
@@ -96,6 +98,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
               <button
                 onClick={() => {
                   onClose();
+                  if (onOpenAdminPanel) onOpenAdminPanel();
                 }}
                 className="w-full bg-[#133A66] hover:bg-[#0e2a4a] text-white py-3 rounded-xl font-bold text-sm shadow-md transition-all cursor-pointer"
               >

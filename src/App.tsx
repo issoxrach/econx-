@@ -398,6 +398,7 @@ export default function App() {
         isAdmin={isAdmin}
         onLoginSuccess={handleAdminLoginSuccess}
         onLogout={handleAdminLogout}
+        onOpenAdminPanel={() => setIsAdminPanelOpen(true)}
       />
 
       {/* Admin Control Panel Modal */}

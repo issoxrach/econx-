@@ -18,6 +18,14 @@ export const Footer: React.FC<FooterProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleNavClick = (section: NavSection) => {
+    onNavigate(section);
+    const element = document.getElementById(section);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <footer className="bg-[#133A66] text-white pt-16 pb-8 border-t border-white/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2 text-sm text-gray-300 font-medium">
               <li>
                 <button
-                  onClick={() => onNavigate('home')}
+                  onClick={() => handleNavClick('home')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Home
@@ -61,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('about')}
+                  onClick={() => handleNavClick('about')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   About Us
@@ -69,7 +77,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('leaders')}
+                  onClick={() => handleNavClick('leaders')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Our Leaders
@@ -77,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('activities')}
+                  onClick={() => handleNavClick('activities')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Our Key Initiatives
@@ -85,7 +93,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('news')}
+                  onClick={() => handleNavClick('news')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   News & Bulletin
@@ -93,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => onNavigate('contact')}
+                  onClick={() => handleNavClick('contact')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Contact Us
